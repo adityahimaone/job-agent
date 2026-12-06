@@ -1,35 +1,42 @@
-{# How to edit: This is the master resume in clean Markdown, used as the PDF / Markdown source. Section headings stay generic on purpose. Everything is grounded in candidate_profile.md. Prepared per posting: {{ job.title }} at {{ job.company }}. #}
-# {{ candidate.name }}
+{# How to edit: This is the master resume in clean Markdown, used as the PDF / Markdown source. It mirrors Aditya's Google Doc resume — header, summary, Work Experience, Technical Skills, Education & Courses — with two approved changes: Experience in chronological order (Doc lists 80&Company first), and the Campus Connect / KPI bullets leading with their verified "3 months" figure. No Projects section: the Google Doc has none. Everything is grounded in candidate_profile.md. #}
+# {{ candidate.name }} — {{ candidate.location }}
 
-{{ candidate.headline }}
-{{ candidate.location }} · {{ candidate.timezone }} · {{ candidate.email }}
-{{ candidate.links.portfolio }} · {{ candidate.links.linkedin }} · {{ candidate.links.github }}
+FRONTEND ENGINEER / DESIGN ENGINEER
+
+---
+
+{{ candidate.email }} | linkedin/adityahimaone | adityahimaone.space | github/adityahimaone | {{ candidate.phone }}
 
 <!-- Tailored context for {{ job.title }} at {{ job.company }} -->
 
-## Summary
+{{ candidate.summary }}
 
-{{ candidate.headline }} with {{ candidate.years_experience }}+ years of experience building production web applications — SSR SaaS products, design systems, and internal tooling. Strong in {{ candidate.skills_flat|join(', ') }}. Looking for {{ candidate.constraints.availability }} roles.
+## Work Experience
 
-## Experience
 {% for role in candidate.roles %}
-### {{ role.title }} | {{ role.company }} | {{ role.location }} | {{ role.dates }}
+{{ role.company }} - {{ role.location }}   {{ role.dates }}
+{{ role.title }}
 {% for b in role.bullets %}
 - {{ b }}
 {% endfor %}
 {% endfor %}
-## Projects
-{% for p in candidate.projects %}
-### {{ p.name }}{% if p.stack %} | {{ p.stack }}{% endif %}{% if p.url %} | {{ p.url }}{% endif %}
-{% if p.blurb %}
-{{ p.blurb }}
-{% endif %}
-{% endfor %}
-## Skills
+## Technical Skills
+
 {% for cat, items in candidate.skills.items() %}
 - **{{ cat }}:** {{ items|join(', ') }}
 {% endfor %}
-## Education
+## Education & Courses
+
 {% for e in candidate.education %}
+{% if e is mapping %}
+{{ e.institution }}   {{ e.dates }}
+{% if e.detail %}
+{{ e.detail }}
+{% endif %}
+{% if e.note %}
+- {{ e.note }}
+{% endif %}
+{% else %}
 - {{ e }}
+{% endif %}
 {% endfor %}

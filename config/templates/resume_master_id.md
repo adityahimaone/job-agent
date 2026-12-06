@@ -1,38 +1,44 @@
-{# How to edit: Resume bahasa Indonesia. Semua fakta tetap dari candidate_profile.md. #}
-# {{ candidate.name }}
+{# How to edit: Resume bahasa Indonesia. Strukturnya sama dengan resume_master.md dan Google Doc (header, ringkasan, Pengalaman Kerja, Keahlian Teknis, Pendidikan & Kursus), dengan dua perubahan yang sama: Pengalaman Kerja kronologis, dan bullet Campus Connect / KPI yang diawali angka "3 bulan". Semua fakta tetap dari candidate_profile.md. #}
+# {{ candidate.name }} — {{ candidate.location }}
 
-{{ candidate.headline }}
-{{ candidate.location }} · {{ candidate.timezone }} · {{ candidate.email }}
-{{ candidate.links.portfolio }} · {{ candidate.links.linkedin }} · {{ candidate.links.github }}
+FRONTEND ENGINEER / DESIGN ENGINEER
+
+---
+
+{{ candidate.email }} | linkedin/adityahimaone | adityahimaone.space | github/adityahimaone | {{ candidate.phone }}
 
 <!-- Dibuat untuk {{ job.title }} di {{ job.company }} -->
 
-## Ringkasan
+{{ candidate.summary_id }}
 
-{{ candidate.headline }} dengan pengalaman {{ candidate.years_experience }}+ tahun membangun aplikasi web production — produk SaaS SSR, design system, dan tooling internal. Kuat di {{ candidate.skills_flat|join(', ') }}. Mencari peran {{ candidate.constraints.availability }}.
+## Pengalaman Kerja
 
-## Pengalaman
-{% for role in candidate.roles %}
-### {{ role.title }} | {{ role.company }} | {{ role.location }} | {{ role.dates }}
+{% for role in candidate.roles_id %}
+{{ role.company }} - {{ role.location }}   {{ role.dates }}
+{{ role.title }}
 {% for b in role.bullets %}
 - {{ b }}
 {% endfor %}
 {% endfor %}
 
-## Proyek
-{% for p in candidate.projects %}
-### {{ p.name }}{% if p.stack %} | {{ p.stack }}{% endif %}{% if p.url %} | {{ p.url }}{% endif %}
-{% if p.blurb %}
-{{ p.blurb }}
-{% endif %}
-{% endfor %}
+## Keahlian Teknis
 
-## Keahlian
 {% for cat, items in candidate.skills.items() %}
 - **{{ cat }}:** {{ items|join(', ') }}
 {% endfor %}
 
-## Pendidikan
+## Pendidikan & Kursus
+
 {% for e in candidate.education %}
+{% if e is mapping %}
+{{ e.institution }}   {{ e.dates }}
+{% if e.detail %}
+{{ e.detail }}
+{% endif %}
+{% if e.note %}
+- {{ e.note }}
+{% endif %}
+{% else %}
 - {{ e }}
+{% endif %}
 {% endfor %}
